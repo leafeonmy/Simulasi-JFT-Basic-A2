@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -137,8 +138,9 @@
             </div>
 
             <div class="space-y-2">
-                <label for="participant-name" class="block text-sm font-semibold text-slate-700">Nama Peserta</label>
-                <input id="participant-name" type="text" placeholder="Masukkan nama lengkap Anda" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm">
+                <label for="participant-name" class="block text-sm font-semibold text-slate-700">Nama Peserta <span class="text-rose-600">*</span></label>
+                <input id="participant-name" type="text" required placeholder="Masukkan nama lengkap Anda" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm">
+                <p id="name-error" class="hidden text-xs font-medium text-rose-600">Nama peserta wajib diisi sebelum memulai ujian.</p>
             </div>
 
             <button id="btn-start-exam" type="button" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base shadow-sm transition">
@@ -279,7 +281,7 @@
                     answer: 0,
                     explain: 'Gambar menunjukkan jalan (みち / michi), ditulis 道.'
                 },
-                { id: 6, section: 0,  prompt: '<u class="underline decoration-2 underline-offset-4 decoration-emerald-700 font-bold">らいしゅう</u> の どようびに りょこうします。', options: ['先週', '来週', '今週', '毎週'], answer: 1, explain: 'らいしゅう (raishuu) berarti minggu depan, ditulis 来週.' },
+                { id: 6, section: 0, prompt: '<u class="underline decoration-2 underline-offset-4 decoration-emerald-700 font-bold">らいしゅう</u> の どようびに りょこうします。', options: ['先週', '来週', '今週', '毎週'], answer: 1, explain: 'らいしゅう (raishuu) berarti minggu depan, ditulis 来週.' },
                 { id: 7, section: 0, prompt: 'としょかんで ほんを <u class="underline decoration-2 underline-offset-4 decoration-emerald-700 font-bold">かります</u>。', options: ['貸します', '返します', '借ります', '売ります'], answer: 2, explain: 'かります (karimasu) berarti meminjam, ditulis 借ります.' },
                 { id: 8, section: 0, prompt: 'へやが <u class="underline decoration-2 underline-offset-4 decoration-emerald-700 font-bold">くらい</u> ですから、でんきを つけましょう。', options: ['明るい', '広い', '狭い', '暗い'], answer: 3, explain: 'くらい (kurai) berarti gelap, ditulis 暗い.' },
                 { id: 9, section: 0, prompt: '<u class="underline decoration-2 underline-offset-4 decoration-emerald-700 font-bold">しごと</u> が おわってから、ごはんを たべます。', options: ['仕事', '食事', '用事', '火事'], answer: 0, explain: 'しごと (shigoto) berarti pekerjaan, ditulis 仕事.' },
@@ -768,8 +770,22 @@
             }
 
             function startExam() {
-                const nameInput = document.getElementById('participant-name').value.trim();
-                state.participant = nameInput || 'Peserta Simulasi';
+                const nameEl = document.getElementById('participant-name');
+                const errorEl = document.getElementById('name-error');
+                const nameInput = nameEl.value.trim();
+
+                if (!nameInput) {
+                    if (errorEl) errorEl.classList.remove('hidden');
+                    nameEl.classList.add('border-rose-500', 'ring-2', 'ring-rose-200');
+                    nameEl.focus();
+                    showToast('Nama peserta wajib diisi!');
+                    return;
+                }
+
+                if (errorEl) errorEl.classList.add('hidden');
+                nameEl.classList.remove('border-rose-500', 'ring-2', 'ring-rose-200');
+
+                state.participant = nameInput;
                 state.currentSection = 0;
                 state.currentQuestionIndex = 0;
                 state.answers = {};
@@ -804,6 +820,15 @@
                 window.addEventListener('focus', () => {
                     if (state.endTime) {
                         updateTimerFromClock();
+                    }
+                });
+
+                document.getElementById('participant-name').addEventListener('input', () => {
+                    const nameEl = document.getElementById('participant-name');
+                    const errorEl = document.getElementById('name-error');
+                    if (nameEl.value.trim()) {
+                        if (errorEl) errorEl.classList.add('hidden');
+                        nameEl.classList.remove('border-rose-500', 'ring-2', 'ring-rose-200');
                     }
                 });
 
