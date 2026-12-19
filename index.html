@@ -615,6 +615,25 @@ SPREADSHEET_WEBHOOK_URL
                 document.getElementById('result-score').textContent = `${scaledScore}/250`;
                 document.getElementById('result-percent').textContent = `${pct}%`;
 
+// Kirim hasil ke Google Spreadsheet
+if (SPREADSHEET_WEBHOOK_URL && !SPREADSHEET_WEBHOOK_URL.includes('XXXX')) {
+    const breakdownObj = {};
+    secStats.forEach(s => { breakdownObj[s.title] = s.pct; });
+
+    fetch(SPREADSHEET_WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            participant: state.participant || 'Peserta',
+            scaledScore,
+            percent: pct,
+            status: passed ? 'Lulus' : 'Belum Lulus',
+            breakdown: breakdownObj
+        })
+    }).catch(() => {});
+}
+
                 const breakdownEl = document.getElementById('result-breakdown');
                 breakdownEl.innerHTML = secStats.map(s => `
                     <button type="button" data-res-sec="${s.idx}" class="w-full flex items-center justify-between gap-4 bg-white hover:bg-emerald-50/60 active:scale-[0.99] rounded-xl border border-slate-200 hover:border-emerald-300 px-4 py-3 text-left transition">
