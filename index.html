@@ -225,14 +225,10 @@
     <script>
         (function () {
             'use strict';
-SPREADSHEET_WEBHOOK_URL
-(function () {
-    'use strict';
 
-    // Tempelkan Web app URL dari Apps Script di sini
-    const SPREADSHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyt83o6e9N06Wr8uMXW61DE3AV0nFdCHrt9fYK02NWQv7TIwO2eesPEErX9WECx7MgQFA/exec';
+            // Tempelkan Web app URL dari Apps Script di sini
+            const SPREADSHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyt83o6e9N06Wr8uMXW61DE3AV0nFdCHrt9fYK02NWQv7TIwO2eesPEErX9WECx7MgQFA/exec';
 
-    
             const SECTIONS = [
                 { id: 'goi', title: '文字・語彙', count: 15 },
                 { id: 'kaiwa', title: '会話・表現', count: 12 },
@@ -615,24 +611,24 @@ SPREADSHEET_WEBHOOK_URL
                 document.getElementById('result-score').textContent = `${scaledScore}/250`;
                 document.getElementById('result-percent').textContent = `${pct}%`;
 
-// Kirim hasil ke Google Spreadsheet
-if (SPREADSHEET_WEBHOOK_URL && !SPREADSHEET_WEBHOOK_URL.includes('XXXX')) {
-    const breakdownObj = {};
-    secStats.forEach(s => { breakdownObj[s.title] = s.pct; });
+                // Kirim hasil ke Google Spreadsheet
+                if (SPREADSHEET_WEBHOOK_URL && !SPREADSHEET_WEBHOOK_URL.includes('XXXX')) {
+                    const breakdownObj = {};
+                    secStats.forEach(s => { breakdownObj[s.title] = s.pct; });
 
-    fetch(SPREADSHEET_WEBHOOK_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            participant: state.participant || 'Peserta',
-            scaledScore,
-            percent: pct,
-            status: passed ? 'Lulus' : 'Belum Lulus',
-            breakdown: breakdownObj
-        })
-    }).catch(() => {});
-}
+                    fetch(SPREADSHEET_WEBHOOK_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            participant: state.participant || 'Peserta',
+                            scaledScore,
+                            percent: pct,
+                            status: passed ? 'Lulus' : 'Belum Lulus',
+                            breakdown: breakdownObj
+                        })
+                    }).catch(() => {});
+                }
 
                 const breakdownEl = document.getElementById('result-breakdown');
                 breakdownEl.innerHTML = secStats.map(s => `
