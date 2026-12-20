@@ -322,12 +322,23 @@
                 { id: 38, section: 2, audioSrc: 'audio/chokai-38.m4a', audioText: '男の人と女の人が話しています。女の人の誕生日はいつですか。男：リンさんの たんじょうびは いつですか。女：はちがつ なのか です。', prompt: 'おんなの ひとの たんじょうびは いつですか。', options: ['7月8日', '8月8日', '8月7日', '7月7日'], answer: 2, explain: 'はちがつなのか berarti tanggal 7 Agustus (8月7日).' },
 
                 // 読解 (12 soal)
-                { id: 39, section: 3, prompt: 'メモを読んでください。<div class="mt-0.5 p-2 rounded-xl bg-slate-50 border border-slate-200 font-normal text-slate-800 leading-tight">新しい 仲間を しょうかいします<br><br>　はじめまして。グエン・ミンです。ベトナムの ハノイから 来ました。日本に 来て、3か月に なります。<br>
-今、せいぞう部で 働いて います。仕事は まだ わからない ことが 多いですが、みなさん 親切なので、毎日 楽しいです。
-しゅみは サッカーです。休みの 日は 公園で 友だちと サッカーを します。いっしょに やりませんか。<br>
-どうぞ よろしく お願いします。</div><div class="mt-0.5 pt-1 border-t border-slate-100 font-bold text-slate-900 leading-tight">ミンさんは 日本に 来て、どのぐらいですか。</div>', options: ['3年’, '半年', '1年, 3か月',], answer: 3, explain: 'Saudara min baru datang ke Jepang (3か月).' },
-                { id: 40, section: 3, prompt: 'お知らせを読んでください。<div class="mt-0.5 p-2 rounded-xl bg-slate-50 border border-slate-200 font-normal text-slate-800 leading-tight">「としょかん：あしたは やすみです。あさって 9じから あきます。」</div><div class="mt-0.5 pt-1 border-t border-slate-100 font-bold text-slate-900 leading-tight">あした としょかんへ いくことが できますか。</div>', options: ['はい、9時から行けます', 'いいえ、休みです', 'はい、午後だけ行けます', 'わかりません'], answer: 1, explain: 'Besok (あした) perpustakaan tutup (やすみです).' },
-            { id: 41, section: 3, prompt: 'メールを読んでください。<div class="mt-0.5 p-2 rounded-xl bg-slate-50 border border-slate-200 font-normal text-slate-800 leading-tight">アリさん、<br>   きょうは いっしょに ひるごはんを たべませんか。12じに 1かいの ロビーで まって います。</div><div class="mt-0.5 pt-1 border-t border-slate-100 font-bold text-slate-900 leading-tight">どこで あいますか。</div>', options: ['2かいの食堂', 'えきの前', '1かいのロビー', '3かいの部屋'], answer: 2, explain: 'Pengirim menunggu di lobi lantai 1 (1かいのロビー).' },
+                {
+                    id: 39,
+                    section: 3,
+                    prompt: '保健センターのお知らせを読んでください。<div class="mt-0.5 p-2 rounded-xl bg-slate-50 border border-slate-200 font-normal text-slate-800 leading-tight"><strong>ノロウイルスに 気を つけましょう ー市の保健センター</strong><br><br>最近、ノロウイルスに よる 食中毒が ふえて います。カキ などの 貝を 生で 食べたり、よく 加熱しないで 食べたり すると、かんせんする ことが あります。かんせんすると、おなかが いたく なったり、はいたり します。<br><br><strong>よぼうの ために</strong><br>・料理の 前と トイレの あとは、せっけんで よく 手を あらいましょう。<br>・貝は 中まで よく 加熱して 食べましょう（85〜90度で 90秒 以上）。<br>・具合が 悪い ときは、料理を しないように しましょう。</div><div class="mt-0.5 pt-1 border-t border-slate-100 font-bold text-slate-900 leading-tight">(1) ノロウイルスに かんせんする 原因は 何ですか。</div>',
+                    options: ['野菜を たくさん 食べる こと', '運動しない こと', '生の カキを 食べる こと', '水を 飲みすぎる こと'],
+                    answer: 2,
+                    explain: 'Teks menyebutkan bahwa memakan kerang seperti tiram mentah (カキなどの貝を生で食べたり) dapat menyebabkan infeksi norovirus.'
+                },
+                {
+                    id: 40,
+                    section: 3,
+                    prompt: '保健センターのお知らせを読んでください。<div class="mt-0.5 p-2 rounded-xl bg-slate-50 border border-slate-200 font-normal text-slate-800 leading-tight"><strong>ノロウイルスに 気を つけましょう ー市の保健センター</strong><br><br>最近、ノロウイルスに よる 食中毒が ふえて います。カキ などの 貝を 生で 食べたり、よく 加熱しないで 食べたり すると、かんせんする ことが あります。かんせんすると、おなかが いたく なったり、はいたり します。<br><br><strong>よぼうの ために</strong><br>・料理の 前と トイレの あとは、せっけんで よく 手を あらいましょう。<br>・貝は 中まで よく 加熱して 食べましょう（85〜90度で 90秒 以上）。<br>・具合が 悪い ときは、料理を しないように しましょう。</div><div class="mt-0.5 pt-1 border-t border-slate-100 font-bold text-slate-900 leading-tight">(2) 正しい ものは どれですか。</div>',
+                    options: ['貝は 少し 加熱すれば いい', '具合が 悪い ときも 料理を して いい', 'トイレの あとは 水だけで いい', '料理の 前に せっけんで 手を あらう'],
+                    answer: 3,
+                    explain: 'Sesuai teks pencegahan: 料理の前とトイレのあとは、せっけんでよく手をあらいましょう.'
+                },
+                { id: 41, section: 3, prompt: 'メールを読んでください。<div class="mt-0.5 p-2 rounded-xl bg-slate-50 border border-slate-200 font-normal text-slate-800 leading-tight">アリさん、<br>   きょうは いっしょに ひるごはんを たべませんか。12じに 1かいの ロビーで まって います。</div><div class="mt-0.5 pt-1 border-t border-slate-100 font-bold text-slate-900 leading-tight">どこで あいますか。</div>', options: ['2かいの食堂', 'えきの前', '1かいのロビー', '3かいの部屋'], answer: 2, explain: 'Pengirim menunggu di lobi lantai 1 (1かいのロビー).' },
                 { id: 42, section: 3, prompt: '掲示を見てください。<div class="mt-0.5 p-2 rounded-xl bg-slate-50 border border-slate-200 font-normal text-slate-800 leading-tight">「エレベーターが こしょうしています。かいだんを つかって ください。」</div><div class="mt-0.5 pt-1 border-t border-slate-100 font-bold text-slate-900 leading-tight">どういう いみですか。</div>', options: ['エレベーターを使ってください', '今日は入れません', '走ってください', 'エレベーターは使えません'], answer: 3, explain: 'エレベーターがこしょうしています artinya lift sedang rusak dan tidak bisa digunakan.' },
                 { id: 43, section: 3, prompt: '日記を読んでください。<div class="mt-0.5 p-2 rounded-xl bg-slate-50 border border-slate-200 font-normal text-slate-800 leading-tight">にちようび、かぞくと　こうえんで　サッカーを　しました。とても　たのしかったです。それから　レストランで　ラーメンを　たべました。</div><div class="mt-0.5 pt-1 border-t border-slate-100 font-bold text-slate-900 leading-tight">にちようびに なにを しましたか。</div>', options: ['サッカーをして、ラーメンを食べた', 'えいがを見た', 'べんきょうした', 'かいものをした'], answer: 0, explain: 'Penulis bermain sepak bola lalu makan ramen di restoran.' },
                 { id: 44, section: 3, prompt: '案内を読んでください。<div class="mt-0.5 p-2 rounded-xl bg-slate-50 border border-slate-200 font-normal text-slate-800 leading-tight">「この みせは 10じから 21じまで あいて います。やすみは すいようびです。」</div><div class="mt-0.5 pt-1 border-t border-slate-100 font-bold text-slate-900 leading-tight">すいようびに かいものが できますか。</div>', options: ['はい、できます', 'いいえ、できません', '10時だけできます', '21時だけできます'], answer: 1, explain: 'Hari Rabu (すいようび) toko libur.' },
@@ -477,7 +488,6 @@
                 state.playingQuestionId = q.id;
                 renderQuestionCard();
 
-                // Jika soal memiliki file audio asli (audioSrc) atau Base64 Data URI, putar menggunakan HTML5 Audio
                 if (q.audioSrc) {
                     try {
                         const audio = new Audio(q.audioSrc);
@@ -491,7 +501,6 @@
                         audio.onerror = () => {
                             state.activeAudioEl = null;
                             showToast('File audio tidak ditemukan, memakai suara TTS.');
-                            // Fallback ke TTS jika file audio gagal dimuat
                             speakChokaiTTS(q);
                         };
                         audio.play().catch(() => {
@@ -614,7 +623,6 @@
                 document.getElementById('result-score').textContent = `${scaledScore}/250`;
                 document.getElementById('result-percent').textContent = `${pct}%`;
 
-                // Kirim hasil ke Google Spreadsheet (metode GET agar kebal redirect 302 & CORS Apps Script)
                 if (SPREADSHEET_WEBHOOK_URL && !SPREADSHEET_WEBHOOK_URL.includes('XXXX')) {
                     const breakdownObj = {};
                     secStats.forEach(s => { breakdownObj[s.title] = s.pct; });
@@ -647,7 +655,6 @@
                     </button>
                 `).join('');
 
-                // Sembunyikan pembahasan sampai salah satu bagian ditekan
                 document.getElementById('result-review-header').classList.add('hidden');
                 const reviewEl = document.getElementById('result-review');
                 reviewEl.classList.add('hidden');
@@ -836,7 +843,6 @@
             }
 
             document.addEventListener('DOMContentLoaded', () => {
-                // Sinkronkan timer segera saat tab/aplikasi kembali dibuka atau layar menyala
                 document.addEventListener('visibilitychange', () => {
                     if (!document.hidden && state.endTime) {
                         updateTimerFromClock();
@@ -904,7 +910,6 @@
                     if (typeof fn === 'function') fn();
                 });
 
-                // Proteksi copy-paste di luar input/textarea
                 ['contextmenu', 'copy', 'cut', 'paste', 'dragstart'].forEach(evt => {
                     document.addEventListener(evt, e => {
                         const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
