@@ -611,6 +611,34 @@
                 document.getElementById('result-score').textContent = `${scaledScore}/250`;
                 document.getElementById('result-percent').textContent = `${pct}%`;
 
+<!-- ... existing code ... -->
+                document.getElementById('result-participant').textContent = state.participant || 'Peserta';
+                document.getElementById('result-score').textContent = `${scaledScore}/250`;
+                document.getElementById('result-percent').textContent = `${pct}%`;
+
+                // Kirim hasil ke Google Spreadsheet (metode GET agar kebal redirect 302 & CORS Apps Script)
+                if (SPREADSHEET_WEBHOOK_URL && !SPREADSHEET_WEBHOOK_URL.includes('XXXX')) {
+                    const breakdownObj = {};
+                    secStats.forEach(s => { breakdownObj[s.title] = s.pct; });
+
+                    const payload = JSON.stringify({
+                        participant: state.participant || 'Peserta',
+                        scaledScore,
+                        percent: pct,
+                        status: passed ? 'Lulus' : 'Belum Lulus',
+                        breakdown: breakdownObj
+                    });
+
+                    const url = `${SPREADSHEET_WEBHOOK_URL}?payload=${encodeURIComponent(payload)}&t=${Date.now()}`;
+                    const img = new Image();
+                    img.referrerPolicy = 'no-referrer';
+                    img.src = url;
+                    showToast('Hasil telah dikirim.');
+                }
+
+                const breakdownEl = document.getElementById('result-breakdown');
+<!-- ... existing code ... -->
+
                 // Kirim hasil ke Google Spreadsheet (metode GET agar kebal redirect 302 & CORS Apps Script)
                 if (SPREADSHEET_WEBHOOK_URL && !SPREADSHEET_WEBHOOK_URL.includes('XXXX')) {
                     const breakdownObj = {};
