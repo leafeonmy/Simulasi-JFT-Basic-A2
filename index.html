@@ -619,7 +619,7 @@
                     fetch(SPREADSHEET_WEBHOOK_URL, {
                         method: 'POST',
                         mode: 'no-cors',
-                        headers: { 'Content-Type': 'application/json' },
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify({
                             participant: state.participant || 'Peserta',
                             scaledScore,
@@ -627,7 +627,9 @@
                             status: passed ? 'Lulus' : 'Belum Lulus',
                             breakdown: breakdownObj
                         })
-                    }).catch(() => {});
+                    })
+                    .then(() => showToast('Hasil dikirim ke Spreadsheet.'))
+                    .catch(() => showToast('Gagal mengirim hasil ke Spreadsheet.'));
                 }
 
                 const breakdownEl = document.getElementById('result-breakdown');
