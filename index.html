@@ -122,7 +122,7 @@
                     <div class="text-xs text-slate-500">Waktu Mengerjakan</div>
                 </div>
                 <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100">
-                    <div class="text-lg font-bold text-emerald-800">4 Bagian (50 Soal)</div>
+                    <div class="text-lg font-bold text-emerald-800">4 Bagian (48 Soal)</div>
                     <div class="jp-text text-xs sm:text-sm text-slate-600 mt-0.5">文字・語彙 - 会話・表現 - 聴解 - 読解</div>
                 </div>
             </div>
@@ -230,9 +230,9 @@
             const SPREADSHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzyCCEciTayZx_iLMU8eR5M5lsEOf8X4gkAfh9bfCVreWqOM4Lp7rX80VDwNQX7CIah/exec';
 
             const SECTIONS = [
-                { id: 'goi', title: '文字・語彙', count: 15 },
+                { id: 'goi', title: '文字・語彙', count: 12 },
                 { id: 'kaiwa', title: '会話・表現', count: 12 },
-                { id: 'chokai', title: '聴解', count: 11 },
+                { id: 'chokai', title: '聴解', count: 12 },
                 { id: 'dokkai', title: '読解', count: 12 }
             ];
 
@@ -290,9 +290,6 @@
                 { id: 10, section: 0, prompt: '<u class="underline decoration-2 underline-offset-4 decoration-emerald-700 font-bold">びょういん</u> で くすりを もらいました。', options: ['銀行', '病院', '美容院', '郵便局'], answer: 1, explain: 'びょういん (byouin) berarti rumah sakit, ditulis 病院.' },
                 { id: 11, section: 0, prompt: 'この かばんは とても <u class="underline decoration-2 underline-offset-4 decoration-emerald-700 font-bold">かるい</u> です。', options: ['重い', '高い', '軽い', '安い'], answer: 2, explain: 'かるい (karui) berarti ringan, ditulis 軽い.' },
                 { id: 12, section: 0, prompt: 'あたらしい <u class="underline decoration-2 underline-offset-4 decoration-emerald-700 font-bold">ことば</u> を おぼえます。', options: ['歌', '声', '話', '言葉'], answer: 3, explain: 'ことば (kotoba) berarti kosakata/kata, ditulis 言葉.' },
-                { id: 13, section: 0, prompt: '<u class="underline decoration-2 underline-offset-4 decoration-emerald-700 font-bold">しゃしん</u> を とっても いいですか。', options: ['写真', '動画', '地図', '手紙'], answer: 0, explain: 'しゃしん (shashin) berarti foto, ditulis 写真.' },
-                { id: 14, section: 0, prompt: '<u class="underline decoration-2 underline-offset-4 decoration-emerald-700 font-bold">やすみ</u> の ひは なにを しますか。', options: ['仕事', '休み', '勉強', '運動'], answer: 1, explain: 'やすみ (yasumi) berarti libur/istirahat, ditulis 休み.' },
-                { id: 15, section: 0, prompt: '<u class="underline decoration-2 underline-offset-4 decoration-emerald-700 font-bold">ちかく</u> に スーパーが あります。', options: ['遠く', '中', '近く', '外'], answer: 2, explain: 'ちかく (chikaku) berarti dekat, ditulis 近く.' },
 
                 // 会話・表現 (12 soal)
                 { id: 16, section: 1, prompt: 'A: いつも おせわに なって います。<br>B: （　　　）。', options: ['こちらこそ、よろしく おねがいします', 'どういたしまして', 'ごちそうさまでした', 'おやすみなさい'], answer: 0, explain: 'Balasan sopan untuk ucapan terima kasih atas kerja sama adalah こちらこそ、よろしくおねがいします.' },
@@ -321,33 +318,164 @@
                 { id: 37, section: 2, audioSrc: 'audio/chokai-37.m4a', audioText: '病院で話しています。薬はいつ飲みますか。医者：このくすりは あさと よる、ごはんの あとに のんでください。', prompt: 'くすりは いつ のみますか。', options: ['ごはんの前', 'ごはんの後', 'ねる前', 'おきたとき'], answer: 1, explain: 'Dokter menginstruksikan minum obat setelah makan (ごはんのあとに).' },
                 { id: 38, section: 2, audioSrc: 'audio/chokai-38.m4a', audioText: '男の人と女の人が話しています。女の人の誕生日はいつですか。男：リンさんの たんじょうびは いつですか。女：はちがつ なのか です。', prompt: 'おんなの ひとの たんじょうびは いつですか。', options: ['7月8日', '8月8日', '8月7日', '7月7日'], answer: 2, explain: 'はちがつなのか berarti tanggal 7 Agustus (8月7日).' },
 
+                { id: 39, section: 2, audioSrc: 'audio/chokai-39.m4a', audioText: '会社で先生と学生が話しています。あしたの しゅうちゅうこうぎは なんじから ですか。先生：あしたは くじはんから はじめますから、くじじゅうごふんまでに きて ください。', prompt: 'あしたの こうぎは なんじから ですか。', options: ['9時', '9時30分', '10時', '10時30分'], answer: 1, explain: 'Guru menyebutkan kuliah dimulai pukul 9.30 (くじはんから はじめます).' },
+
                 // 読解 (12 soal)
-                {
-                    id: 39,
-                    section: 3,
-                    prompt: '保健センターのお知らせを読んでください。<div class="mt-0.5 p-2 rounded-xl bg-slate-50 border border-slate-200 font-normal text-slate-800 leading-tight"><strong>ノロウイルスに 気を つけましょう ー市の保健センター</strong><br><br>最近、ノロウイルスに よる 食中毒が ふえて います。カキ などの 貝を 生で 食べたり、よく 加熱しないで 食べたり すると、かんせんする ことが あります。かんせんすると、おなかが いたく なったり、はいたり します。<br><br><strong>よぼうの ために</strong><br>・料理の 前と トイレの あとは、せっけんで よく 手を あらいましょう。<br>・貝は 中まで よく 加熱して 食べましょう（85〜90度で 90秒 以上）。<br>・具合が 悪い ときは、料理を しないように しましょう。</div><div class="mt-0.5 pt-1 border-t border-slate-100 font-bold text-slate-900 leading-tight">(1) ノロウイルスに かんせんする 原因は 何ですか。</div>',
-                    options: ['野菜を たくさん 食べる こと', '運動しない こと', '生の カキを 食べる こと', '水を 飲みすぎる こと'],
-                    answer: 2,
-                    explain: 'Teks menyebutkan bahwa memakan kerang seperti tiram mentah (カキなどの貝を生で食べたり) dapat menyebabkan infeksi norovirus.'
-                },
                 {
                     id: 40,
                     section: 3,
+
+                    prompt: '保健センターのお知らせを読んでください。<div class="mt-0.5 p-2 rounded-xl bg-slate-50 border border-slate-200 font-normal text-slate-800 leading-tight"><strong>ノロウイルスに 気を つけましょう ー市の保健センター</strong><br><br>最近、ノロウイルスに よる 食中毒が ふえて います。カキ などの 貝を 生で 食べたり、よく 加熱しないで 食べたり すると、かんせんする ことが あります。かんせんすると、おなかが いたく なったり、はいたり します。<br><br><strong>よぼうの ために</strong><br>・料理の 前と トイレの あとは、せっけんで よく 手を あらいましょう。<br>・貝は 中まで よく 加熱して 食べましょう（85〜90度で 90秒 以上）。<br>・具合が 悪い ときは、料理を しないように しましょう。</div><div class="mt-0.5 pt-1 border-t border-slate-100 font-bold text-slate-900 leading-tight">(1) ノロウイルスに かんせんする 原因は 何ですか。</div>',
+
+                    options: ['野菜を たくさん 食べる こと', '運動しない こと', '生の カキを 食べる こと', '水を 飲みすぎる こと'],
+
+                    answer: 2,
+
+                    explain: 'Teks menyebutkan bahwa memakan kerang seperti tiram mentah (カキなどの貝を生で食べたり) dapat menyebabkan infeksi norovirus.'
+                },
+
+                {
+                    id: 41,
+                    section: 3,
+
                     prompt: '保健センターのお知らせを読んでください。<div class="mt-0.5 p-2 rounded-xl bg-slate-50 border border-slate-200 font-normal text-slate-800 leading-tight"><strong>ノロウイルスに 気を つけましょう ー市の保健センター</strong><br><br>最近、ノロウイルスに よる 食中毒が ふえて います。カキ などの 貝を 生で 食べたり、よく 加熱しないで 食べたり すると、かんせんする ことが あります。かんせんすると、おなかが いたく なったり、はいたり します。<br><br><strong>よぼうの ために</strong><br>・料理の 前と トイレの あとは、せっけんで よく 手を あらいましょう。<br>・貝は 中まで よく 加熱して 食べましょう（85〜90度で 90秒 以上）。<br>・具合が 悪い ときは、料理を しないように しましょう。</div><div class="mt-0.5 pt-1 border-t border-slate-100 font-bold text-slate-900 leading-tight">(2) 正しい ものは どれですか。</div>',
+
                     options: ['貝は 少し 加熱すれば いい', '具合が 悪い ときも 料理を して いい', 'トイレの あとは 水だけで いい', '料理の 前に せっけんで 手を あらう'],
+
                     answer: 3,
+
                     explain: 'Sesuai teks pencegahan: 料理の前とトイレのあとは、せっけんでよく手をあらいましょう.'
                 },
-                { id: 41, section: 3, prompt: 'メールを読んでください。<div class="mt-0.5 p-2 rounded-xl bg-slate-50 border border-slate-200 font-normal text-slate-800 leading-tight">アリさん、<br>   きょうは いっしょに ひるごはんを たべませんか。12じに 1かいの ロビーで まって います。</div><div class="mt-0.5 pt-1 border-t border-slate-100 font-bold text-slate-900 leading-tight">どこで あいますか。</div>', options: ['2かいの食堂', 'えきの前', '1かいのロビー', '3かいの部屋'], answer: 2, explain: 'Pengirim menunggu di lobi lantai 1 (1かいのロビー).' },
-                { id: 42, section: 3, prompt: '掲示を見てください。<div class="mt-0.5 p-2 rounded-xl bg-slate-50 border border-slate-200 font-normal text-slate-800 leading-tight">「エレベーターが こしょうしています。かいだんを つかって ください。」</div><div class="mt-0.5 pt-1 border-t border-slate-100 font-bold text-slate-900 leading-tight">どういう いみですか。</div>', options: ['エレベーターを使ってください', '今日は入れません', '走ってください', 'エレベーターは使えません'], answer: 3, explain: 'エレベーターがこしょうしています artinya lift sedang rusak dan tidak bisa digunakan.' },
-                { id: 43, section: 3, prompt: '日記を読んでください。<div class="mt-0.5 p-2 rounded-xl bg-slate-50 border border-slate-200 font-normal text-slate-800 leading-tight">にちようび、かぞくと　こうえんで　サッカーを　しました。とても　たのしかったです。それから　レストランで　ラーメンを　たべました。</div><div class="mt-0.5 pt-1 border-t border-slate-100 font-bold text-slate-900 leading-tight">にちようびに なにを しましたか。</div>', options: ['サッカーをして、ラーメンを食べた', 'えいがを見た', 'べんきょうした', 'かいものをした'], answer: 0, explain: 'Penulis bermain sepak bola lalu makan ramen di restoran.' },
-                { id: 44, section: 3, prompt: '案内を読んでください。<div class="mt-0.5 p-2 rounded-xl bg-slate-50 border border-slate-200 font-normal text-slate-800 leading-tight">「この みせは 10じから 21じまで あいて います。やすみは すいようびです。」</div><div class="mt-0.5 pt-1 border-t border-slate-100 font-bold text-slate-900 leading-tight">すいようびに かいものが できますか。</div>', options: ['はい、できます', 'いいえ、できません', '10時だけできます', '21時だけできます'], answer: 1, explain: 'Hari Rabu (すいようび) toko libur.' },
-                { id: 45, section: 3, prompt: 'メッセージを読んでください。<div class="mt-0.5 p-2 rounded-xl bg-slate-50 border border-slate-200 font-normal text-slate-800 leading-tight">「すずきさん、バスが おくれて います。10ぷんぐらい おくれます。ごめんなさい。」</div><div class="mt-0.5 pt-1 border-t border-slate-100 font-bold text-slate-900 leading-tight">いま どんな じょうきょうですか。</div>', options: ['バスは早いです', 'でんしゃが遅れています', 'バスが遅れています', 'もう着きました'], answer: 2, explain: 'Pesan menjelaskan bahwa bus terlambat sekitar 10 menit.' },
-                { id: 46, section: 3, prompt: '説明を読んでください。<div class="mt-0.5 p-2 rounded-xl bg-slate-50 border border-slate-200 font-normal text-slate-800 leading-tight">「ごみを すてる ときは、もえるごみと もえないごみに わけて ください。」</div><div class="mt-0.5 pt-1 border-t border-slate-100 font-bold text-slate-900 leading-tight">ごみの すてかたは どうですか。</div>', options: ['ぜんぶ一緒に入れる', 'すててはいけない', '紙だけすてる', '2しゅるいに分ける'], answer: 3, explain: 'Sampah harus dipilah menjadi sampah yang bisa dibakar dan tidak bisa dibakar.' },
-                { id: 47, section: 3, prompt: 'クーポンを見てください。<div class="mt-0.5 p-2 rounded-xl bg-slate-50 border border-slate-200 font-normal text-slate-800 leading-tight">「この けんを もって くると、コーヒーが 100えんびきに なります。4がつ30にちまで。」</div><div class="mt-0.5 pt-1 border-t border-slate-100 font-bold text-slate-900 leading-tight">コーヒーを 1ぱい 300えんで 買うとき、いくらですか。</div>', options: ['200円', '300円', '400円', '100円'], answer: 0, explain: 'Diskon 100 yen (100えんびき) dari 300 yen menjadi 200 yen.' },
-                { id: 48, section: 3, prompt: '予定表を見てください。<div class="mt-0.5 p-2 rounded-xl bg-slate-50 border border-slate-200 font-normal text-slate-800 leading-tight">げつようび：にほんご<br>かようび：りょうり<br>もくようび：えいご</div><div class="mt-0.5 pt-1 border-t border-slate-100 font-bold text-slate-900 leading-tight">もくようびは なにを しますか。</div>', options: ['日本語', '英語', '料理', 'スポーツ'], answer: 1, explain: 'Jadwal hari Kamis (もくようび) adalah bahasa Inggris (えいご).' },
-                { id: 49, section: 3, prompt: 'メモを読んでください。<div class="mt-0.5 p-2 rounded-xl bg-slate-50 border border-slate-200 font-normal text-slate-800 leading-tight">「れいぞうこに プリンが あります。わたしの ですから、たべないで ください。」</div><div class="mt-0.5 pt-1 border-t border-slate-100 font-bold text-slate-900 leading-tight">プリンを たべても いいですか。</div>', options: ['はい、食べてください', '半分だけ食べてください', 'いいえ、食べてはいけません', 'わかりません'], answer: 2, explain: 'Pesan melarang memakan puding tersebut (たべないでください).' },
-                { id: 50, section: 3, prompt: '手紙を読んでください。<div class="mt-0.5 p-2 rounded-xl bg-slate-50 border border-slate-200 font-normal text-slate-800 leading-tight">「らいげつ とうきょうへ いきます。ぜひ いっしょに ごはんを たべましょう。」</div><div class="mt-0.5 pt-1 border-t border-slate-100 font-bold text-slate-900 leading-tight">この ひとは いつ とうきょうへ いきますか。</div>', options: ['今月', '先月', '来年', '来月'], answer: 3, explain: 'らいげつ (raigetsu) berarti bulan depan.' }
+
+                {
+                    id: 42,
+                    section: 3,
+
+                    prompt: 'メールを読んでください。<div class="mt-0.5 p-2 rounded-xl bg-slate-50 border border-slate-200 font-normal text-slate-800 leading-tight">アリさん、<br>   きょうは いっしょに ひるごはんを たべませんか。12じに 1かいの ロビーで まって います。</div><div class="mt-0.5 pt-1 border-t border-slate-100 font-bold text-slate-900 leading-tight">どこで あいますか。</div>',
+
+                    options: ['2かいの食堂', 'えきの前', '1かいのロビー', '3かいの部屋'],
+
+                    answer: 2,
+
+                    explain: 'Pengirim menunggu di lobi lantai 1 (1かいのロビー).'
+                },
+
+                {
+                    id: 43,
+                    section: 3,
+
+                    prompt: '掲示を見てください。<div class="mt-0.5 p-2 rounded-xl bg-slate-50 border border-slate-200 font-normal text-slate-800 leading-tight">「エレベーターが こしょうしています。かいだんを つかって ください。」</div><div class="mt-0.5 pt-1 border-t border-slate-100 font-bold text-slate-900 leading-tight">どういう いみですか。</div>',
+
+                    options: ['エレベーターを使ってください', '今日は入れません', '走ってください', 'エレベーターは使えません'],
+
+                    answer: 3,
+
+                    explain: 'エレベーターがこしょうしています artinya lift sedang rusak dan tidak bisa digunakan.'
+                },
+
+                {
+                    id: 44,
+                    section: 3,
+
+                    prompt: '日記を読んでください。<div class="mt-0.5 p-2 rounded-xl bg-slate-50 border border-slate-200 font-normal text-slate-800 leading-tight">にちようび、かぞくと　こうえんで　サッカーを　しました。とても　たのしかったです。それから　レストランで　ラーメンを　たべました。</div><div class="mt-0.5 pt-1 border-t border-slate-100 font-bold text-slate-900 leading-tight">にちようびに なにを しましたか。</div>',
+
+                    options: ['サッカーをして、ラーメンを食べた', 'えいがを見た', 'べんきょうした', 'かいものをした'],
+
+                    answer: 0,
+
+                    explain: 'Penulis bermain sepak bola lalu makan ramen di restoran.'
+                },
+
+                {
+                    id: 45,
+                    section: 3,
+
+                    prompt: '案内を読んでください。<div class="mt-0.5 p-2 rounded-xl bg-slate-50 border border-slate-200 font-normal text-slate-800 leading-tight">「この みせは 10じから 21じまで あいて います。やすみは すいようびです。」</div><div class="mt-0.5 pt-1 border-t border-slate-100 font-bold text-slate-900 leading-tight">すいようびに かいものが できますか。</div>',
+
+                    options: ['はい、できます', 'いいえ、できません', '10時だけできます', '21時だけできます'],
+
+                    answer: 1,
+
+                    explain: 'Hari Rabu (すいようび) toko libur.'
+                },
+
+                {
+                    id: 46,
+                    section: 3,
+
+                    prompt: 'メッセージを読んでください。<div class="mt-0.5 p-2 rounded-xl bg-slate-50 border border-slate-200 font-normal text-slate-800 leading-tight">「すずきさん、バスが おくれて います。10ぷんぐらい おくれます。ごめんなさい。」</div><div class="mt-0.5 pt-1 border-t border-slate-100 font-bold text-slate-900 leading-tight">いま どんな じょうきょうですか。</div>',
+
+                    options: ['バスは早いです', 'でんしゃが遅れています', 'バスが遅れています', 'もう着きました'],
+
+                    answer: 2,
+
+                    explain: 'Pesan menjelaskan bahwa bus terlambat sekitar 10 menit.'
+                },
+
+                {
+                    id: 47,
+                    section: 3,
+
+                    prompt: '説明を読んでください。<div class="mt-0.5 p-2 rounded-xl bg-slate-50 border border-slate-200 font-normal text-slate-800 leading-tight">「ごみを すてる ときは、もえるごみと もえないごみに わけて ください。」</div><div class="mt-0.5 pt-1 border-t border-slate-100 font-bold text-slate-900 leading-tight">ごみの すてかたは どうですか。</div>',
+
+                    options: ['ぜんぶ一緒に入れる', 'すててはいけない', '紙だけすてる', '2しゅるいに分ける'],
+
+                    answer: 3,
+
+                    explain: 'Sampah harus dipilah menjadi sampah yang bisa dibakar dan tidak bisa dibakar.'
+                },
+
+                {
+                    id: 48,
+                    section: 3,
+
+                    prompt: 'クーポンを見てください。<div class="mt-0.5 p-2 rounded-xl bg-slate-50 border border-slate-200 font-normal text-slate-800 leading-tight">「この けんを もって くると、コーヒーが 100えんびきに なります。4がつ30にちまで。」</div><div class="mt-0.5 pt-1 border-t border-slate-100 font-bold text-slate-900 leading-tight">コーヒーを 1ぱい 300えんで 買うとき、いくらですか。</div>',
+
+                    options: ['200円', '300円', '400円', '100円'],
+
+                    answer: 0,
+
+                    explain: 'Diskon 100 yen (100えんびき) dari 300 yen menjadi 200 yen.'
+                },
+
+                {
+                    id: 49,
+                    section: 3,
+
+                    prompt: '予定表を見てください。<div class="mt-0.5 p-2 rounded-xl bg-slate-50 border border-slate-200 font-normal text-slate-800 leading-tight">げつようび：にほんご<br>かようび：りょうり<br>もくようび：えいご</div><div class="mt-0.5 pt-1 border-t border-slate-100 font-bold text-slate-900 leading-tight">もくようびは なにを しますか。</div>',
+
+                    options: ['日本語', '英語', '料理', 'スポーツ'],
+
+                    answer: 1,
+
+                    explain: 'Jadwal hari Kamis (もくようび) adalah bahasa Inggris (えいご).'
+                },
+
+                {
+                    id: 50,
+                    section: 3,
+
+                    prompt: 'メモを読んでください。<div class="mt-0.5 p-2 rounded-xl bg-slate-50 border border-slate-200 font-normal text-slate-800 leading-tight">「れいぞうこに プリンが あります。わたしの ですから、たべないで ください。」</div><div class="mt-0.5 pt-1 border-t border-slate-100 font-bold text-slate-900 leading-tight">プリンを たべても いいですか。</div>',
+
+                    options: ['はい、食べてください', '半分だけ食べてください', 'いいえ、食べてはいけません', 'わかりません'],
+
+                    answer: 2,
+
+                    explain: 'Pesan melarang memakan puding tersebut (たべないでください).'
+                },
+
+                {
+                    id: 51,
+                    section: 3,
+
+                    prompt: '手紙を読んでください。<div class="mt-0.5 p-2 rounded-xl bg-slate-50 border border-slate-200 font-normal text-slate-800 leading-tight">「らいげつ とうきょうへ いきます。ぜひ いっしょに ごはんを たべましょう。」</div><div class="mt-0.5 pt-1 border-t border-slate-100 font-bold text-slate-900 leading-tight">この ひとは いつ とうきょうへ いきますか。</div>',
+
+                    options: ['今月', '先月', '来年', '来月'],
+
+                    answer: 3,
+
+                    explain: 'らいげつ (raigetsu) berarti bulan depan.'
+                }
             ];
 
             const state = {
